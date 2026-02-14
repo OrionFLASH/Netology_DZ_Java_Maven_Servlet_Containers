@@ -64,7 +64,27 @@
 5. Обновить: `curl -X POST "http://localhost:8080/api/posts/" -d "id=1&content=Обновлённый текст"`.
 6. DELETE [http://localhost:8080/api/posts/1](http://localhost:8080/api/posts/1) — удаление поста (204 No Content).
 
+## Проведённые проверки
+
+Проверка выполнена для сборки `mvn clean package` и запуска через WebApp Runner (`java -jar target/dependency/webapp-runner.jar target/crud.war`).
+
+| Сценарий | Ожидание | Результат |
+|----------|----------|-----------|
+| GET `/api/posts/` (пустой список) | 200, `[]` | OK |
+| POST создание поста (id=0, content) | 201, JSON с id=1 | OK |
+| GET `/api/posts/` (список с одним постом) | 200, массив из одного поста | OK |
+| GET `/api/posts/1` | 200, пост с id=1 | OK |
+| POST обновление (id=1, новый content) | 200, обновлённый пост | OK |
+| GET `/api/posts/1` после обновления | content изменён | OK |
+| DELETE `/api/posts/1` | 204 No Content | OK |
+| GET `/api/posts/` после удаления | 200, `[]` | OK |
+| GET `/api/posts/999` (несуществующий id) | 404 | OK |
+| GET `/` (главная страница) | 200, index.html | OK |
+
+Сборка Maven и оба способа запуска (tomcat7:run и WebApp Runner) работают корректно.
+
 ## История изменений
 
 - **1.0** — инициализация Maven-проекта, реализация CRUD на сервлетах, потокобезопасный репозиторий, рефакторинг (константы методов и путей, общие методы отправки JSON и ошибок). Добавлена документация и каталог `Docs/` с заданием.
 - **1.1** — добавлена поддержка WebApp Runner: при `mvn package` в `target/dependency/` копируется `webapp-runner.jar`; приложение можно запускать командой `java -jar target/dependency/webapp-runner.jar target/crud.war`.
+- **1.2** — проведено тестирование CRUD и главной страницы; в README добавлен раздел «Проведённые проверки» с таблицей сценариев и результатов.
