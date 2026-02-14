@@ -1,0 +1,22 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CRUD постов</title>
+</head>
+<body>
+    <h1>Посты (API)</h1>
+    <p>Список: GET <code>/api/posts</code>. Создание: POST <code>/api/posts</code> (id=0, content=...). Обновление: POST с id&ne;0. Удаление: DELETE <code>/api/posts/{id}</code>.</p>
+    <button type="button" id="load">Загрузить список</button>
+    <pre id="out"></pre>
+    <script>
+        document.getElementById('load').onclick = function () {
+            fetch('/api/posts/')
+                .then(r => r.json())
+                .then(data => { document.getElementById('out').textContent = JSON.stringify(data, null, 2); })
+                .catch(e => { document.getElementById('out').textContent = 'Ошибка: ' + e; });
+        };
+    </script>
+</body>
+</html>
