@@ -29,7 +29,13 @@
    ```bash
    mvn tomcat7:run
    ```
-3. В браузере:
+3. **Запуск через WebApp Runner** (удобно для облачных платформ, без установки Tomcat):
+   После `mvn clean package` в `target/dependency/` скачивается `webapp-runner.jar`. Запуск:
+   ```bash
+   java -jar target/dependency/webapp-runner.jar target/crud.war
+   ```
+   По умолчанию приложение доступно на порту 8080. Порт можно задать: `--port 9090`.
+4. В браузере:
    - Стартовая страница: [http://localhost:8080/](http://localhost:8080/)
    - Список постов (API): [http://localhost:8080/api/posts/](http://localhost:8080/api/posts/)
 
@@ -61,3 +67,4 @@
 ## История изменений
 
 - **1.0** — инициализация Maven-проекта, реализация CRUD на сервлетах, потокобезопасный репозиторий, рефакторинг (константы методов и путей, общие методы отправки JSON и ошибок). Добавлена документация и каталог `Docs/` с заданием.
+- **1.1** — добавлена поддержка WebApp Runner: при `mvn package` в `target/dependency/` копируется `webapp-runner.jar`; приложение можно запускать командой `java -jar target/dependency/webapp-runner.jar target/crud.war`.
